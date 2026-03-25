@@ -1,0 +1,34 @@
+{
+  "name": "kinetic-typos-jin",
+  "version": "1.0.5",
+  "description": "Kinetic Typo Components",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup"
+  },
+  "keywords": [
+    "relevant",
+    "tags"
+  ],
+  "author": "Yujin Yi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yiyujin/kinetic-typos-jin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yiyujin/kinetic-typos-jin/issues"
+  },
+  "homepage": "https://github.com/yiyujin/kinetic-typos-jin#readme",
+  "devDependencies": {
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.2"
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  }
+}

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kinetic-typos-jin</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cal+Sans&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            /* --pt : #8F9AFF; */
+            --pt : orange;
+        }
+
+        body {
+            font-family: 'Cal Sans', sans-serif;
+            background: #f7f6f2;
+            color: #1b1b1b;
+            padding: 48px 32px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            padding-top : 16px;
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 48px;
+            font-family: monospace;
+        }
+
+        .subtitle a {
+            color: var(--pt);
+            text-decoration: none;
+            margin-right: 16px;
+        }
+
+        .subtitle a:hover { color: #1b1b1b; }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            border: 1px solid #e0ddd6;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            background: #fff;
+        }
+
+        .preview {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+            padding: 32px;
+            border-right: 1px solid #e0ddd6;
+            background: #fff;
+        }
+
+        .code-side {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .code-label {
+            font-size: 11px;
+            font-family: monospace;
+            color: #aaa;
+            padding: 10px 14px 6px;
+            border-bottom: 1px solid #f0ede8;
+            background: #faf9f7;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        textarea {
+            flex: 1;
+            border: none;
+            outline: none;
+            resize: none;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 12px;
+            line-height: 1.6;
+            padding: 14px;
+            background: #faf9f7;
+            color: #1b1b1b;
+            min-height: 90px;
+        }
+
+        .run-btn {
+            font-family: 'Cal Sans', sans-serif;
+            font-size: 12px;
+            background: #1b1b1b;
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            cursor: pointer;
+            text-align: right;
+            letter-spacing: 0.02em;
+        }
+
+        .run-btn:hover { background: #333; }
+
+        .error-msg {
+            font-family: monospace;
+            font-size: 11px;
+            color: #c0392b;
+            padding: 6px 14px;
+            background: #fff5f5;
+            border-top: 1px solid #fdd;
+            display: none;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-family: monospace;
+            color: #aaa;
+            margin-bottom: 10px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <h1>kinetic-typos-jin</h1>
+    <p>A library for customizable kinetic typo components.</p>
+
+    <div class="subtitle">
+        <a href="https://www.npmjs.com/package/kinetic-typos-jin">npm</a>
+        <a href="https://github.com/yiyujin/kinetic-typos-jin">github</a>
+    </div>
+
+    <div id="blocks"></div>
+
+    <script type="module">
+        import { Bounce, Slide, Sparkle, Wave, Random } from './index.js';
+
+        const classes = { Bounce, Slide, Sparkle, Wave, Random };
+
+        const demos = [
+            {
+                label: 'Bounce',
+                code: `new Bounce('Hello World', {\n  fontSize: 28,\n  colorFront: "black",\n  colorBack: "var(--pt)",\n  fontFamily: "monospace",\n  fontWeight: 800,\n  speed : 1.2\n})`,
+                description : "blah",
+            },
+            {
+                label: 'Slide',
+                code: `new Slide('Hello', 'World', {\n  fontSize: 28,\n  colorSlideDown: "black",\n  colorSlideUp: "var(--pt)",\n  fontFamily: "monospace",\n  fontWeight: 800,\n  speed: 200,\n  stagger: 100\n})`,
+                description : "blah",
+            },
+            {
+                label: 'Sparkle',
+                code: `new Sparkle('Hello World', {\n  fontSize: 28,\n  colorTop: "var(--pt)",\n  colorBottom: "white",\n  colorSparkle: "var(--pt)",\n  fontFamily: "monospace",\n  fontWeight: 800\n})`,
+                description : "blah",
+            },
+            {
+                label: 'Wave',
+                code: `new Wave('Hello World', {\n  fontSize: 28,\n  color: "var(--pt)",\n  fontFamily: "monospace",\n  fontWeight: 800,\n  speed: 0.005,\n  stagger: 0.5,\n  amplitude: 0.17\n})`,
+                description : "blah",
+            },
+            {
+                label: 'Random',
+                code: `new Random('Hello World', {\n  fontSize: 28,\n  color: "black",\n  fontFamily: "monospace",\n  fontWeight: 800,\n  delay: 4000,\n  speed: 60,\n  randomType: "all"\n})`,
+                description : "blah",
+            }
+        ];
+
+        const container = document.getElementById('blocks');
+
+        demos.forEach(({ label, code }) => {
+            const row = document.createElement('div');
+            row.className = 'row';
+
+            const preview = document.createElement('div');
+            preview.className = 'preview';
+
+            const codeSide = document.createElement('div');
+            codeSide.className = 'code-side';
+
+            const codeLabel = document.createElement('div');
+            codeLabel.className = 'code-label';
+            codeLabel.textContent = label;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = code;
+            textarea.rows = code.split('\n').length + 1;
+
+            const errorMsg = document.createElement('div');
+            errorMsg.className = 'error-msg';
+
+            const runBtn = document.createElement('button');
+            runBtn.className = 'run-btn';
+            runBtn.textContent = 'run ↵';
+
+            const render = () => {
+                errorMsg.style.display = 'none';
+                try {
+                    const fn = new Function(...Object.keys(classes), `return ${textarea.value.trim()}`);
+                    const instance = fn(...Object.values(classes));
+                    const el = instance.render();
+                    preview.innerHTML = '';
+                    preview.appendChild(el);
+                } catch (e) {
+                    errorMsg.style.display = 'block';
+                    errorMsg.textContent = e.message;
+                }
+            };
+
+            runBtn.addEventListener('click', render);
+            textarea.addEventListener('keydown', (e) => {
+                if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') render();
+                if (e.key === 'Tab') {
+                    e.preventDefault();
+                    const s = textarea.selectionStart;
+                    textarea.value = textarea.value.slice(0, s) + '  ' + textarea.value.slice(textarea.selectionEnd);
+                    textarea.selectionStart = textarea.selectionEnd = s + 2;
+                }
+            });
+
+            codeSide.appendChild(codeLabel);
+            codeSide.appendChild(textarea);
+            codeSide.appendChild(errorMsg);
+            codeSide.appendChild(runBtn);
+
+            row.appendChild(preview);
+            row.appendChild(codeSide);
+            container.appendChild(row);
+
+            render();
+        });
+    </script>
+</body>
+</html>
