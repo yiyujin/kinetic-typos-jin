@@ -1,6 +1,6 @@
 {
   "name": "kinetic-typos-jin",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Kinetic Typo Components",
   "main": "dist/index.js",
   "module": "dist/index.esm.js",
